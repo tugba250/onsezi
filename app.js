@@ -49,7 +49,7 @@ function score(P){
 
 /* ---------- presets ---------- */
 const PRE=[
- {n:'Genç görünen göğüs ağrısı',spo2:97,rr:18,hr:102,sbp:138,temp:36.8,age:52,avpu:0,pain:6,como:[1],txt:'Yarım saattir göğsümde baskı var, sol koluma vuruyor, biraz terledim.',nurse:1},
+ {n:'Göğüs ağrısı, kola yayılıyor',spo2:97,rr:18,hr:102,sbp:138,temp:36.8,age:52,avpu:0,pain:6,como:[1],txt:'Yarım saattir göğsümde baskı var, sol koluma vuruyor, biraz terledim.',nurse:1},
  {n:'Yaşlı hastada sepsis',spo2:94,rr:22,hr:116,sbp:104,temp:38.7,age:78,avpu:0,pain:2,como:[1],txt:'İki gündür ateşim var, titriyorum, çok halsizim.',nurse:1},
  {n:'İnme şüphesi',spo2:96,rr:17,hr:88,sbp:182,temp:36.6,age:67,avpu:0,pain:1,como:[0],txt:'Babamın bir saat önce konuşması bozuldu, ağzı kaydı.',nurse:2},
  {n:'Aynı gün ikinci başvuru',spo2:97,rr:22,hr:108,sbp:104,temp:36.4,age:65,avpu:0,pain:10,como:[6],txt:'Sabah geldik, mide ilacı verilip gönderildik. Ağrı dayanılmaz oldu, soğuk terliyor, yürüyemiyor.',nurse:0},
