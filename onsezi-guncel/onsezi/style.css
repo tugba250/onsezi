@@ -1,0 +1,108 @@
+/* VOICE: clinical, calm, exact — a tool a triage nurse trusts at 3 a.m.
+   IDEA: the Turkish colour-coded triage board (kırmızı / sarı / yeşil alan) as a live bedside monitor
+   PICTURE: the big decision card — colour field, risk figure, and the reasons as a ledger of bars
+   COLOUR/TYPE: white ward ground, deep scrubs blue ink; red/yellow/green only ever mean triage. Atkinson Hyperlegible + Barlow Semi Condensed for monitor numerals
+   LAYOUT: form column | decision column; queue as a board; simulation as paired results */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7f8,#0b1417);--panel:light-dark(#ffffff,#122025);--ink:light-dark(#0f2530,#e3ecee);
+--mute:light-dark(#5a6e77,#93a8ae);--line:light-dark(#dbe4e7,#22353b);--soft:light-dark(#eef3f5,#18292f);
+--blue:light-dark(#0c4a6e,#7cc3e6);--red:#d42a3c;--yel:#e8a200;--grn:#1d9a55;
+--redbg:light-dark(#fde8ea,#3a1418);--yelbg:light-dark(#fff4d6,#3a2c08);--grnbg:light-dark(#e2f5ea,#0f2e1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.num,h1,h2,.big{font-family:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif}
+header{background:var(--blue);color:light-dark(#fff,#08161c);padding:18px max(4vw,16px) 0}
+header .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;max-width:1240px;margin:auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em}
+header p{margin:4px 0 0;opacity:.85;font-size:15px}
+.play{font:700 16px "Atkinson Hyperlegible",sans-serif;background:light-dark(#fff,#08161c);color:var(--blue);border:0;border-radius:999px;padding:12px 20px;min-height:44px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.play svg{width:14px;height:14px}
+nav{display:flex;gap:4px;max-width:1240px;margin:16px auto 0;overflow-x:auto}
+nav button{font:700 15px "Atkinson Hyperlegible",sans-serif;background:transparent;color:inherit;border:0;padding:12px 16px;border-radius:10px 10px 0 0;cursor:pointer;opacity:.8;white-space:nowrap;min-height:44px}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+main{max-width:1240px;margin:auto;padding:24px max(4vw,16px) 40px}
+.view{display:none}.view.on{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+h2{font-size:24px;margin:0 0 4px;font-weight:700}
+.sub{color:var(--mute);font-size:14px;margin:0 0 16px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{font:14px "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{background:var(--blue);color:light-dark(#fff,#08161c);border-color:var(--blue)}
+.vitals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:480px){.vitals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+label.v{display:block;background:var(--soft);border-radius:10px;padding:8px 10px}
+label.v span{display:block;font-size:13px;color:var(--mute)}
+label.v input{width:100%;font:600 24px "Barlow Semi Condensed",sans-serif;border:0;background:transparent;color:var(--ink);padding:0}
+label.v small{font-size:13px;color:var(--mute)}
+input:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.row>b{font-size:14px;width:100%;color:var(--mute);font-weight:400}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+textarea{width:100%;font:16px/1.45 "Atkinson Hyperlegible",sans-serif;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);padding:10px;resize:vertical;min-height:72px}
+.hl{margin-top:8px;font-size:15px;color:var(--mute);min-height:22px}
+mark{border-radius:4px;padding:0 3px;color:var(--ink)}
+mark.up{background:var(--redbg);box-shadow:inset 0 -2px var(--red)}mark.dn{background:var(--grnbg);box-shadow:inset 0 -2px var(--grn)}
+input[type=range]{width:100%;accent-color:var(--blue);height:32px}
+.decide{border-radius:14px;padding:22px;color:#fff;display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:center;transition:background .4s}
+.decide .big{font-size:clamp(56px,9vw,84px);line-height:.9;font-weight:700}
+.decide .lab{font:700 28px "Barlow Semi Condensed",sans-serif;line-height:1.1}
+.decide p{margin:4px 0 0;font-size:15px;opacity:.92}
+.c-red{background:var(--red)}.c-yel{background:var(--yel);color:#2a1d00}.c-grn{background:var(--grn)}
+.nurse{margin:16px 0 0}
+.alert{display:none;margin-top:12px;border-left:5px solid var(--red);background:var(--redbg);padding:10px 14px;border-radius:8px;font-size:15px}
+.alert.on{display:block}
+.bars{margin-top:18px}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.bar i{display:block;height:14px;border-radius:3px;background:var(--red);transform-origin:left;transition:width .5s}
+.bar i.neg{background:var(--grn)}
+.bar em{font-style:normal;text-align:right;font-family:"Barlow Semi Condensed",sans-serif;font-weight:600}
+.cf{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.cf h3{font-size:16px;margin:0 0 6px}
+.cf ul{margin:0;padding-left:18px;font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+/* queue */
+.qhead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:end;margin-bottom:14px}
+.clock{font:700 34px "Barlow Semi Condensed",sans-serif}
+.btn{font:700 15px "Atkinson Hyperlegible",sans-serif;background:var(--blue);color:light-dark(#fff,#08161c);border:0;border-radius:10px;padding:11px 16px;min-height:44px;cursor:pointer}
+.btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.q{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.q li{display:grid;grid-template-columns:8px 2.2em minmax(0,1fr) 5em 4.5em;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 0;overflow:hidden;transition:transform .45s,box-shadow .3s}
+.q li .stripe{height:100%;min-height:52px}
+.q li .rk{font:700 22px "Barlow Semi Condensed",sans-serif;color:var(--mute);text-align:center}
+.q li .who b{display:block}.q li .who span{font-size:14px;color:var(--mute)}
+.q li .r{font:700 22px "Barlow Semi Condensed",sans-serif;text-align:right}
+.q li .w{font-size:14px;color:var(--mute);text-align:right;white-space:nowrap}
+.q li.flash{box-shadow:0 0 0 3px var(--red)}
+@media(max-width:520px){.q li{grid-template-columns:8px 1.6em minmax(0,1fr) 3.6em}.q li .w{display:none}}
+.trend{font-size:13px;font-weight:700;color:var(--red)}
+/* sim */
+.simctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:end}
+@media(max-width:900px){.simctl{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.simctl{grid-template-columns:minmax(0,1fr)}}
+.simctl label{font-size:14px;color:var(--mute)}.simctl output{font:700 20px "Barlow Semi Condensed",sans-serif;color:var(--ink);margin-left:6px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
+@media(max-width:640px){.kpis{grid-template-columns:minmax(0,1fr)}}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi span{font-size:14px;color:var(--mute);display:block}
+.kpi .pair{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap;margin-top:6px}
+.kpi .pair div{font-size:13px;color:var(--mute)}
+.kpi .pair b{display:block;font:700 34px/1 "Barlow Semi Condensed",sans-serif;color:var(--ink)}
+.kpi .pair .d b{color:var(--blue)}
+.hist{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:220px;padding-top:10px;border-bottom:1px solid var(--line)}
+.hcol{display:flex;gap:4px;align-items:end;height:100%;justify-content:center}
+.hcol i{display:block;width:30%;max-width:30px;border-radius:4px 4px 0 0;transition:height .6s;position:relative}
+.hcol i.s{background:light-dark(#9fb3bb,#4d6670)}.hcol i.m{background:light-dark(#e3b44c,#b8891f)}.hcol i.d{background:var(--blue)}
+.hlabels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;font-size:13px;color:var(--mute);text-align:center;margin-top:6px}
+.legend{display:flex;gap:18px;font-size:14px;margin:12px 0 0;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+details{margin-top:16px;font-size:14px;color:var(--mute)}summary{cursor:pointer;min-height:32px}
+/* scenario caption */
+.cap{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;background:light-dark(#0f2530,#e3ecee);color:light-dark(#fff,#0f2530);padding:14px 22px;border-radius:14px;font:700 clamp(16px,2.2vw,22px)/1.3 "Atkinson Hyperlegible",sans-serif;max-width:min(92vw,820px);text-align:center;transition:.35s;z-index:9;box-shadow:0 10px 30px rgba(0,0,0,.25);pointer-events:none}
+.cap.on{opacity:1;transform:translateX(-50%)}
+.cap small{display:block;font-weight:400;font-size:.75em;opacity:.8;margin-top:2px}
+footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.next{margin-bottom:12px;border-left:5px solid var(--blue)}.next h3{margin:0 0 6px;font-size:17px}.next ol{margin:0;padding-left:22px;display:grid;gap:4px;font-size:15px}.next .sub{font-size:14px;margin:0}
+.oxi{font-size:12px;font-weight:700;color:var(--blue);border:1px solid currentColor;border-radius:999px;padding:1px 7px}
