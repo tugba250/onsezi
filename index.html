@@ -30,7 +30,7 @@
    <div class="vitals" id="vitals"></div>
    <div class="row"><b>Bilinç durumu</b><div class="seg" id="avpu"></div></div>
    <div class="row"><b>Ağrı skoru: <span id="painV" class="num">3</span> / 10</b><input type="range" id="pain" min="0" max="10" value="3" aria-label="Ağrı skoru"></div>
-   <div class="row"><b>Kronik hastalıklar</b><div class="seg" id="como"></div></div>
+   <div class="row"><b>Kronik hastalıklar ve geçmiş başvuru</b><div class="seg" id="como"></div></div>
    <div class="row"><b>Hastanın şikâyeti (kendi sözleriyle)</b><textarea id="txt" aria-label="Şikâyet metni"></textarea></div>
    <div class="hl" id="hl"></div>
   </div>
@@ -56,26 +56,28 @@
   <div><h2>Bekleme listesi</h2><p class="sub" style="margin:0">Risk ve bekleme süresine göre sürekli yeniden sıralanır. Saati ilerlet, yeni ölçümler gelsin.</p></div>
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="clock" id="clock">14:00</span><button class="btn" id="tick">15 dk ilerlet</button><button class="btn ghost" id="qreset">Sıfırla</button></div>
  </div>
+ <div class="panel next" id="next"></div>
  <div class="alert" id="qalert"></div>
  <ul class="q" id="queue" style="margin-top:12px"></ul>
 </section>
 
 <section class="view" id="v-sim">
- <h2>Etki simülasyonu: tek seferlik triyaj ile dinamik triyaj</h2>
- <p class="sub">Aynı hasta akışı iki kez oynatılır. 8 saatlik bir vardiya, 30 tekrar. Kritik hastanın kritikleştiği andan hekim tarafından görülene kadar geçen süre ölçülür.</p>
+ <h2>Etki simülasyonu: oksimetre kime takılmalı?</h2>
+ <p class="sub">Hemşire bekleyen herkesi sık sık ölçemez; bekleme salonunda birkaç parmak ucu oksimetre var. Aynı hasta akışı üç stratejiyle oynatılır, 8 saatlik vardiya, 30 tekrar. Ölçülen: hasta kötüleştikten sonra bunun fark edilmesine kadar geçen süre.</p>
  <div class="panel simctl">
   <label>Saatte gelen hasta <output id="lamO">20</output><input type="range" id="lam" min="8" max="30" value="20"></label>
   <label>Görevli hekim <output id="docO">4</output><input type="range" id="doc" min="2" max="8" value="4"></label>
+  <label>Oksimetre sayısı <output id="kapO">5</output><input type="range" id="kap" min="1" max="10" value="5"></label>
   <button class="btn" id="run">Simülasyonu çalıştır</button>
  </div>
  <div class="kpis" id="kpis"></div>
  <div class="panel">
-  <h2 style="font-size:20px">Gözden kaçan kritik hastaların bekleme süresi dağılımı</h2>
+  <h2 style="font-size:20px">Kötüleşmenin fark edilme süresi dağılımı</h2>
   <div class="hist" id="hist"></div>
   <div class="hlabels"><span>0–5 dk</span><span>5–10</span><span>10–20</span><span>20–30</span><span>30–60</span><span>60+</span></div>
-  <div class="legend"><span><i style="background:light-dark(#9fb3bb,#4d6670)"></i>Tek seferlik triyaj</span><span><i style="background:var(--blue)"></i>Dinamik triyaj (bu proje)</span></div>
+  <div class="legend"><span><i style="background:light-dark(#9fb3bb,#4d6670)"></i>Tek seferlik triyaj</span><span><i style="background:light-dark(#e3b44c,#b8891f)"></i>Oksimetre geliş sırasına göre</span><span><i style="background:var(--blue)"></i>ÖNSEZİ: oksimetre riske göre</span></div>
   <details><summary>Simülasyon varsayımları</summary>
-  <p>Hastaların %8'i kritik, %30'u acil, %62'si acil değil. Tek seferlik triyajda kritik hastaların %15'i sarıya alınıyor (eksik triyaj). Acil hastalar beklerken ortalama 3 saatte bir kötüleşip kritikleşebiliyor. Dinamik sistem her hastayı 15 dakikada bir yeniden değerlendiriyor ve kritik hastayı %95 duyarlılıkla yakalıyor; acil hastaların %3'ünü gereksiz yere kırmızıya yükseltiyor. Muayene süreleri kritik 30, acil 15, diğer 8 dakika ortalamalı. Sayılar gösterim içindir, gerçek veriyle kalibre edilecektir.</p></details>
+  <p>Hastaların %8'i kritik, %30'u acil, %62'si acil değil. Tek seferlik triyajda kritik hastaların %15'i sarıya alınıyor (eksik triyaj). Acil hastalar beklerken ortalama 3 saatte bir kötüleşip kritikleşebiliyor. Model her hastayı gelişte değerlendiriyor ve acil hastaların %3'ünü gereksiz yere kırmızıya yükseltiyor. Oksimetre takılı hastada kötüleşme 2 dakikada, %95 duyarlılıkla alarm veriyor; takılı olmayan hastanın kötüleşmesi ancak muayenede görülüyor. ÖNSEZİ cihazları ilk bulgulardan kestirdiği kötüleşme riskine göre dağıtıyor; hasta muayeneye alınınca cihaz sıradaki hastaya geçiyor. Muayene süreleri kritik 30, acil 15, diğer 8 dakika ortalamalı. Sayılar gösterim içindir, gerçek veriyle kalibre edilecektir.</p></details>
  </div>
 </section>
 </main>
